@@ -11,7 +11,7 @@ import cookieParser from "cookie-parser"
 declare global {
   namespace Express {
     interface Request {
-      user?: TypeUser
+      user?: any
     }
   }
 }
@@ -24,7 +24,7 @@ app.use(cookieParser())
 const PORT = process.env.PORT;
 
 app.use("/api/auth", authRoute);
-app.use("/api/message", taskRoute);
+app.use("/api/task", taskRoute);
 
 app.listen(PORT, () => {
     console.log(`Servidor rodando na porta:🚀 http://localhost:${PORT} `);
