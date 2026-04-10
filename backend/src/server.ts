@@ -5,8 +5,9 @@ import taskRoute from "./routers/task.router.ts";
 
 import { connectDB } from "./db/connectDB.ts";
 import dotenv from "dotenv"
-import type { TypeUser } from "./type/TypeUser.ts";
 import cookieParser from "cookie-parser"
+import groupRoute from "./routers/group.router.ts";
+import messageRoute from "./routers/message.router.ts";
 
 declare global {
   namespace Express {
@@ -25,6 +26,8 @@ const PORT = process.env.PORT;
 
 app.use("/api/auth", authRoute);
 app.use("/api/task", taskRoute);
+app.use("/api/group", groupRoute);
+app.use("/api/message", messageRoute);
 
 app.listen(PORT, () => {
     console.log(`Servidor rodando na porta:🚀 http://localhost:${PORT} `);

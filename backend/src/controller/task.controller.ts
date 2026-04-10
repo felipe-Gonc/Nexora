@@ -23,7 +23,7 @@ export const createTask = async (req: Request, res: Response) => {
                 title,
                 description
             })
-
+            
             res.status(200).json(newTask)
         } else {
             res.status(400).json({ message: "Error interno" })
@@ -64,12 +64,12 @@ export const getTask = async (req: Request, res: Response) => {
 
 export const updateTask = async (req: Request, res: Response) => {
     try {
-        const { title, description, _id} = req.body
+        const { title, description, _id } = req.body
 
         const updateDados = await Task.findByIdAndUpdate(
             _id,
-            {title,description},
-            {new: true}
+            { title, description },
+            { new: true }
         ).lean()
 
         if (!updateDados) {
@@ -83,17 +83,17 @@ export const updateTask = async (req: Request, res: Response) => {
     }
 }
 
-export const deleteTask = async (req: Request, res:Response)=>{
+export const deleteTask = async (req: Request, res: Response) => {
     try {
-        const {_id} = req.body
+        const { _id } = req.body
 
-        if(!_id){
-            res.status(400).json({message: "id não encontrado"})
+        if (!_id) {
+            res.status(400).json({ message: "id não encontrado" })
         }
 
-        await Task.deleteOne({_id})
+        await Task.deleteOne({ _id })
 
-        res.status(200).json({message:"Task deletada com sucesso"})
+        res.status(200).json({ message: "Task deletada com sucesso" })
     } catch (error) {
         res.status(500).json((error as Error).message)
     }

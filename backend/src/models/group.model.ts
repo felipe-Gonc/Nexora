@@ -5,7 +5,7 @@ const groupSchema = new mongoose.Schema({
     creatorId: { type: mongoose.Schema.ObjectId, ref: "User" },
     memberId: [{ type: mongoose.Schema.ObjectId, ref: "User" }],
     taskId: [{ type: mongoose.Schema.ObjectId, ref: "Task" }],
-    message: { type: mongoose.Schema.ObjectId, ref: "Message" }
+    message: [{ type: mongoose.Schema.ObjectId, ref: "Message" }]
 }, { timestamps: true })
 
 const Group = mongoose.model("Group", groupSchema);
