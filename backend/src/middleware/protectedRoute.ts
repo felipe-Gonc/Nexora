@@ -14,15 +14,18 @@ export const ProtectedRoute = async (req: Request, res: Response, next: NextFunc
       return res.status(401).json({ message: "acesso negado" })
     }
 
-    const decoded = jwt.verify(token,process.env.JWT_KEY as string) as JwtPayload
+    const decoded = jwt.verify(token,process.env.JWT_KEY as string) as JwtPayload 
 
     const user = await User.findById(decoded.userId).select("-password")
 
     if (!user) {
-      return res.status(404).json({ message: "Usuário não encontrado" })
+      return res.status(401).json({ message: "Usuário não encontrado" })
     }
 
-    req.user = user
+    req.user = {
+      id: user._id,
+      email: user.email
+    }
 
     next()
   } catch (error) {

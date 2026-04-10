@@ -1,4 +1,5 @@
-import type { Request, Response} from "express"
+import type { Request, Response } from "express";
 
-export const send = async (req: Request, res: Response) =>{
+export const getMessage = async (req: Request, res:  Response) =>{
+    res.send("Opaa")
 }
