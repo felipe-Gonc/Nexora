@@ -98,3 +98,21 @@ export const deleteTask = async (req: Request, res: Response) => {
         res.status(500).json((error as Error).message)
     }
 }
+
+export const processTask = async (req: Request, res: Response) => {
+    try {
+        const {taskId, filter} = req.body
+
+        const task = await Task.findByIdAndUpdate(taskId,{
+            progress: filter
+        })
+
+        if(!task){
+            res.status(400).json({message: "task não encontrada"})
+        }
+
+        res.status(200).json({message: "task atualizada"})
+    } catch (error) {
+        res.status(500).json((error as Error).message)
+    }
+}

@@ -6,6 +6,14 @@ interface JwtPayload {
   userId: string
 }
 
+declare global {
+    namespace Express {
+        interface Request {
+            user?: any
+        }
+    }
+}
+
 export const ProtectedRoute = async (req: Request, res: Response, next: NextFunction ) => {
   try {
     const token = req.cookies?.jwt
